@@ -1,0 +1,106 @@
+<?php
+require('index.php');
+if (isset($_POST['submit'])) {
+    $tdn = $_POST['user'];
+    $matkhau = $_POST['password'];
+    $matkhau2 = $_POST['confirm_password']; // đúng chính tả
+
+    if ($matkhau == $matkhau2) {
+        $sql = "INSERT INTO user (user, password) VALUES ('$tdn', '$matkhau')";
+        $result = mysqli_query($conn, $sql);
+        if ($result) {
+            echo "<script>alert('Đăng ký thành công!'); window.location='login.php';</script>";
+        } else {
+            echo "<script>alert('Không thêm được dữ liệu!');</script>";
+        }
+    } else {
+        echo "<script>alert('Mật khẩu nhập lại không đúng!');</script>";
+    }
+}
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <title>Đăng ký</title>
+  <style>
+    header {
+      height: 80px; 
+      background: #a2d2ff;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    
+    .background__img {
+      position: relative;
+      width: 100%;
+      height: calc(100vh - 80px); 
+      overflow: hidden;
+    }
+
+    .background__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; 
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- <img src="/img/avt.jpg" alt="" style="border-radius: 999px; height: 50px; width: 50px; margin-right:10px;"> -->
+    <h3 class="log">Đăng ký</h3>
+    <a href="#" style="margin-left:auto; font-size:1.2em; font-weight:300;">Bạn cần giúp đỡ?</a>
+  </header>
+
+  <!-- phần nền đăng ký -->
+  <div class="background__img">
+    <!-- <img src="/img/background__login.jpg" alt="backgroundlogin"> -->
+    
+</div>
+
+<div class="container">
+    <h2 class="status">Đăng ký</h2>
+    <form action="ref.php" method="POST">
+    <div class="taikhoan">
+        <input type="text" name="user" placeholder="Tên đăng nhập" class="input-taikhoan">
+    </div>
+    <div class="matkhau">
+        <input type="password" name="password" placeholder="Mật khẩu" class="input-matkhau">
+    </div>
+    <div class="matkhau">
+        <input type="password" name="confirm_password" placeholder="Nhập lại mật khẩu" class="input-matkhau">
+    </div>
+    <button type="submit" name="submit" class="btn-log">Đăng ký</button>
+</form>
+    
+    <div class="dangnhap">
+        <div class="login-facebook">
+            <i class="fa-brands fa-facebook facebook-icon"></i>
+            <h3 style="margin-left: 8px ; font-size:1.2rem ; font-weight: 300;">Facebook</h3>
+        </div>
+        <div class="login-google">
+            <i class="fa-brands fa-google goole-icon"></i>
+            <a href=""></a>
+            <h3 style="margin-left: 8px; font-size:1.2rem ; font-weight: 300;">Google</h3>
+        </div>
+    </div>
+    <div>
+        <h3  style="font-size: 1rem; margin: 36px 0 0 0; text-decoration: none;" >Bằng việc đăng kí, bạn đã đồng ý với Tôi về</h3>
+        <a href="" style="font-size: 1rem;text-decoration: none; ">Điều khoản dịch vụ</a> &
+        <a href="" style="text-decoration: none;">Chính sách bảo mật</a>
+
+    </div>
+    <h3 style="margin: 16px 0px 0px 0px; font-size: 1rem; font-weight: 300;">Bạn đã có tài khoản? <a style="text-decoration: none;" href="login.html">Đăng nhập</a></h3>
+</div>
+</body>
+</html>
+
