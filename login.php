@@ -19,7 +19,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
     // Kiểm tra trống
     if (empty($user) || empty($pass)) {
-        echo "<script>alert('Vui lòng nhập đầy đủ thông tin');</script>";
+        
     } else {
         // Kiểm tra tài khoản đã tồn tại chưa
         $check = $conn->prepare("SELECT id FROM user WHERE user=?");
@@ -32,7 +32,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
          else {
             // Thêm user mới
-            $stmt = $conn->prepare("INSERT INTO user (username, password) VALUES (?, ?)");
+            $stmt = $conn->prepare("INSERT INTO user (user, password) VALUES (?, ?)");
             $stmt->bind_param("ss", $user, $pass);
 
             if ($stmt->execute()) {
